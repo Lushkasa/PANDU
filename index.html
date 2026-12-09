@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#034b65">
+<meta name="description" content="Panduan mahasiswa UMN untuk berlindung saat gempa, menghadapi kebakaran, dan melatih keputusan evakuasi.">
+<title>PANDU</title>
+<link rel="icon" href="assets/pandu.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati navigasi</a>
+<div class="utility"><div class="wrap"><span><i data-icon="pin"></i>Kampus UMN, Tangerang</span><a href="https://www.umn.ac.id/" target="_blank" rel="noopener">Situs UMN <i data-icon="external"></i></a></div></div>
+<header><div class="wrap bar">
+<a class="brand" href="#beranda"><img src="assets/pandu.svg" width="45" height="50" alt=""><span>PANDU<small>PANduan Darurat UMN</small></span></a>
+<nav id="nav" aria-label="Navigasi utama"><a href="#beranda" aria-current="location">Beranda</a><a href="#panduan">Panduan</a><a href="#video">Video</a><a href="#denah">Denah</a><a href="#simulasi">Simulasi</a><a href="#kuis">Kuis</a></nav>
+<div class="nav-actions"><a class="emergency" href="#kontak" aria-label="Kontak darurat"><i data-icon="phone"></i><span><span class="contact-prefix">Kontak </span>darurat</span></a><button id="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button></div>
+</div></header>
+<main id="utama" tabindex="-1">
+<section id="beranda" class="home">
+<div class="hero">
+<img class="hero-photo" width="1280" height="811" fetchpriority="high" src="assets/kampus-umn-3d.webp" alt="Visualisasi 3D kampus UMN dengan gedung oval dan menara kaca.">
+<div class="wrap hero-inner"><div class="intro-copy">
+
+<h1>Kenali risiko.<br>Latih respons.</h1>
+<p class="intro-text">Saat gempa mengguncang kelas atau alarm kebakaran berbunyi, apa langkah pertamamu?</p>
+<div class="actions"><a href="#panduan" class="button primary"><i data-icon="book"></i>Buka panduan</a><a href="#simulasi" class="button ghost"><i data-icon="play"></i>Mulai simulasi</a></div>
+</div><span class="image-credit"><i data-icon="pin"></i>Visualisasi 3D kampus UMN</span></div>
+</div>
+<div class="quick"><div class="wrap">
+<div class="topic-heading"><h2>Panduan cepat</h2><a class="map-link" href="#denah"><i data-icon="map"></i>Lihat denah <i data-icon="arrow"></i></a></div>
+<div class="tiles" id="tiles">
+<a class="tile fire" href="#panduan" data-topic="api"><span class="tile-icon"><i data-icon="fire"></i></span><div><h3>Kebakaran</h3><p>Alarm dan evakuasi</p></div></a>
+<a class="tile quake" href="#panduan" data-topic="gempa"><span class="tile-icon"><i data-icon="quake"></i></span><div><h3>Gempa bumi</h3><p>Berlindung saat gempa</p></div></a>
+<a class="tile apar" href="#panduan" data-topic="apar"><span class="tile-icon"><i data-icon="apar"></i></span><div><h3>Gunakan APAR</h3><p>Teknik empat langkah</p></div></a>
+<a class="tile smoke" href="#panduan" data-topic="asap"><span class="tile-icon"><i data-icon="smoke"></i></span><div><h3>Bahaya asap</h3><p>Cari jalan keluar aman</p></div></a>
+</div>
+</div></div></section>
+<section id="panduan" class="module tint"><div class="wrap">
+<h2>Langkah perlindungan diri</h2><p class="lead">Pilih topik untuk mempelajari tindakan yang sesuai dengan situasimu.</p>
+<div class="guide-layout"><div id="topics" class="tabs" role="group" aria-label="Topik panduan"></div>
+<article class="paper" id="guide" aria-live="polite"></article>
+</div>
+<div class="guide-video-link"><a class="source" href="https://bpmi.umn.ac.id/hsek3l" target="_blank" rel="noopener"><i data-icon="external"></i> Tonton video keselamatan UMN</a></div>
+</div></section>
+<section id="video" class="module video-section"><div class="wrap video-layout"><div><h2>Keselamatan di kampus</h2></div><video class="campus-video" aria-label="Video keselamatan kampus" controls playsinline preload="metadata" src="assets/video-keselamatan.mp4">Peramban ini belum mendukung pemutaran video MP4.</video></div></section>
+<section id="denah" class="module"><div class="wrap"><h2>Jelajahi jalur keluar</h2><p class="lead">Denah latihan dari prototipe UMN. Saat kejadian, ikuti rambu di gedung dan arahan petugas.</p>
+<div class="map-grid"><div class="paper map-paper"><div class="controls"><label>Gedung<select id="building"></select></label><label>Lantai<select id="floor"></select></label><label>Ruangan<select id="room"></select></label></div>
+<svg id="plan" viewBox="0 0 600 300" role="group" aria-label="Skema ruang dan jalur keluar. Pilih ruangan pada gambar atau melalui daftar."></svg>
+<div class="legend"><span><b></b>Jalur keluar</span><span><b></b>Ruang dipilih</span><span><b></b>APAR</span></div></div>
+<aside class="notes"><p class="meta">RUTE LATIHAN</p><h3 id="origin"></h3><div id="route" aria-live="polite"></div></aside></div>
+</div></section>
+<section id="simulasi" class="module tint"><div class="wrap"><h2>Simulasi situasi darurat</h2><p class="lead">Pilih skenario. Setiap keputusan mendapat umpan balik dan memengaruhi skor latihanmu.</p>
+<div id="scenarios" class="tabs" role="group" aria-label="Skenario"></div><div class="guide-grid"><article class="paper" id="scene" aria-live="polite"></article><aside class="notes">
+<p class="meta">SKOR KESIAPSIAGAAN</p><div class="score"><b id="score">0</b><small>/100</small></div><progress id="meter" value="0" max="100" aria-label="Skor latihan"></progress><p>Skor dihitung dari proporsi keputusan aman dalam skenario. Peluang selamat di dunia nyata bergantung pada kondisi kejadian.</p><button id="reset" class="button secondary"><i data-icon="reset"></i>Ulangi skenario</button></aside></div>
+</div></section>
+<section id="kuis" class="module"><div class="wrap quiz-layout"><div><h2>Kuis kesiapsiagaan</h2><p class="lead">Jawab enam pertanyaan seputar perlindungan diri, evakuasi, dan pelaporan.</p></div><article id="quiz" class="paper quiz" aria-live="polite"></article></div></section>
+<section id="kontak" class="module tint"><div class="wrap"><h2>Hubungi bantuan</h2><p class="lead">Telepon dari tempat aman. Sebutkan nama kampus, gedung, lantai, ruangan, jenis bahaya, dan jumlah orang yang membutuhkan bantuan.</p>
+<div class="contact-list" id="contacts"></div>
+<details><summary>Rujukan panduan dan nomor darurat</summary><div class="sources"><a href="https://k3l.umn.ac.id/document/Buku%20Saku%20K3L%20UMN%20-%20Update%201.pdf">Buku Saku K3L UMN</a><a href="https://www.bmkg.go.id/gempabumi/mitigasi/antisipasi-gempabumi">Panduan gempa BMKG</a><a href="https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/">Panduan penggunaan APAR dari USFA</a><a href="https://www.usfa.fema.gov/gallery/pictographs/escape-planning.html">Panduan evakuasi kebakaran dari USFA</a><a href="https://tangerangkab.go.id/detail-berita/pj-sekda-ajak-asn-tingkatkan-kewaspadaan-dini-di-musim-penghujan">Layanan darurat Kabupaten Tangerang</a><a href="https://kemkes.go.id/id/layanan/psc-119">Layanan PSC 119 Kemenkes</a></div></details>
+</div></section>
+</main><footer><div class="wrap"><span>PANDU oleh Kelompok 8</span><a href="#beranda">Kembali ke beranda</a></div></footer></body></html>
